@@ -1,0 +1,4 @@
+PyAutoGUI==0.9.54
+PyPDF2==3.0.1
+selenium==4.8.3
+webdriver-manager==4.0.2
