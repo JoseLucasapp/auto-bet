@@ -4,6 +4,8 @@ from PyPDF2 import PdfReader
 
 
 NUMEROS_POR_PALPITE_PADRAO = 15
+MINIMO_DEZENAS_POR_PALPITE = 10
+MAXIMO_DEZENAS_POR_PALPITE = 40
 
 
 def _extrair_inteiros(texto):
@@ -36,7 +38,9 @@ def _agrupar_linhas(linhas, numeros_por_palpite):
             continue
 
         # Formato antigo: uma linha do PDF ja representa um palpite completo.
-        if len(numeros) == numeros_por_palpite:
+        # A quantidade pode variar (por exemplo, 40 dezenas), por isso ela e
+        # detectada pela propria linha em vez de usar o tamanho do modelo novo.
+        if MINIMO_DEZENAS_POR_PALPITE <= len(numeros) <= MAXIMO_DEZENAS_POR_PALPITE:
             if fragmentos:
                 palpites.extend(_agrupar_fragmentos(
                     fragmentos, numeros_por_palpite))

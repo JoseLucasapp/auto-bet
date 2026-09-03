@@ -11,7 +11,11 @@ if __name__ == '__main__':
     numeros_por_palpite = 15
     palpites = extrair_numeros_de_pdf(
         "1.pdf", numeros_por_palpite=numeros_por_palpite)
-    print(f"{len(palpites)} palpites de {numeros_por_palpite} dezenas encontrados")
+    quantidades = sorted({len(palpite) for palpite in palpites})
+    print(
+        f"{len(palpites)} palpites encontrados; "
+        f"quantidades de dezenas: {quantidades}"
+    )
     bot = App(base_url=base_url)
 
     bot.wait_for_loading()
