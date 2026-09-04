@@ -81,7 +81,8 @@ class App:
         except Exception as e:
             print(f"Erro ao encontrar o elemento 'bet-value': {e}")
 
-    def bet(self, palpite=[]):
+    def bet(self, palpite=None):
+        palpite = palpite or []
         try:
             for number in palpite:
                 button = WebDriverWait(self.driver, 10).until(
@@ -107,6 +108,12 @@ class App:
 
     def amount_of_numbers(self, option="40"):
         try:
+            quantidade = int(option)
+            if quantidade < 10 or quantidade > 40:
+                raise ValueError(
+                    f"quantidade de dezenas invalida: {quantidade} (esperado: 10 a 40)"
+                )
+
             if option != "10":
                 select_element = WebDriverWait(self.driver, 10).until(
                     EC.presence_of_element_located(
@@ -118,6 +125,7 @@ class App:
 
         except Exception as e:
             print(f"Erro ao encontrar o elemento 'amount-of-numbers': {e}")
+            raise
 
     def start(self):
         try:
